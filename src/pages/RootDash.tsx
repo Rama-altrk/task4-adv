@@ -29,7 +29,7 @@ export default function RootDash() {
     return (
         <>
             <SideBar
-                name={`${user.first_name}+" "+${u}`}
+                name={`${user.first_name} ${user.last_name}`}
                 profileImage={user.profile_image}
             />
             {/* <h1>root page</h1>

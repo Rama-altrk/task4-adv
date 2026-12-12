@@ -1,8 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-// import App from './App.tsx'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, RouterProvider, type LoaderFunctionArgs } from 'react-router-dom'
 import SignInPage from './pages/SignInPage.tsx'
 import SignUpPage from './pages/SignUpPage.tsx'
 import ItemsPage from './pages/ItemsPage.tsx'
@@ -12,6 +11,7 @@ import ItemInfo from './pages/ItemInfo.tsx'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import RootDash from './pages/RootDash.tsx'
 import axios from 'axios'
+import ItemPage from './pages/ItemPage.tsx'
 
 const getItems = async() =>{
   const response = await axios.get('https://dashboard-back-api.wasmer.app/api/items' ,{
@@ -21,6 +21,17 @@ const getItems = async() =>{
     }
   })
   return response.data
+}
+
+
+const getItem = async({params} : LoaderFunctionArgs) =>{
+  const res = await axios.get(`https://dashboard-back-api.wasmer.app/api/items/${params.id}` , {
+    headers : {
+      'Accept' : 'application/json',
+      "Authorization" : localStorage.getItem('token')
+    }
+  })
+  return res.data
 }
 const routes = createBrowserRouter([
   {
@@ -39,6 +50,11 @@ const routes = createBrowserRouter([
         path : '',
         element : <ItemsPage />,
         loader : getItems
+      },
+      {
+        path : ':id',
+        element : <ItemPage />,
+        loader : getItem
       },
       {
         path : "additem",

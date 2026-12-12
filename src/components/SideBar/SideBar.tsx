@@ -31,8 +31,8 @@ export default function SideBar({name , profileImage} : UserInterface) {
                     <img src='/assets/img/logo.png' alt='focalXLogo'/>
                     <div>
                         {/* <div style={{width: '169px' , height: '169px' , borderRadius : '50%' , backgroundColor : 'black'}}></div> */}
-                        <img src={profileImage} alt='profile image' style={{width: '169px' , height: '169px' , borderRadius : '50%'}}/>
-                        <h2 className='fw-semiBold mx-auto'>{name}</h2> 
+                        <img src={profileImage} alt='profile image' className='border' style={{width: '169px' , height: '169px' , borderRadius : '50%' }}/>
+                        <h2 className='fw-bold mx-auto text-capitalize' style={{fontSize: '17px'}}>{name}</h2> 
                     </div>
                     <div className='d-flex flex-column align-items-between justify-content-between' style={{marginTop : '33%' , height : '50vh'}}>
                         <Navbar className="">
