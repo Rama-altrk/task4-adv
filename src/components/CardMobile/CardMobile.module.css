@@ -1,0 +1,41 @@
+.mobile{
+    width: 208px !important;
+    height : 208px !important;
+    transition: 0.3s ease-in-out !important;
+    .buttonEdit{
+        width: 81px;
+        height: 34px;
+        font-size: 14px;
+        margin-right: 8px;
+        padding: 9px 26px 8px;
+        border-radius: 4px;
+        background-color: #FEAF00;
+    }
+    .buttonDelete{
+        width: 81px;
+        height: 34px;
+        font-size: 14px;
+        border-radius: 4px;
+        background-color: #FE0000 !important;
+    }
+    /* .photoMobile{
+    } */
+    .whenHover{
+        width: 208px ;
+        height : 208px ;
+        padding: 52.5px 19px;
+        background-color: #F2EAE1B2;
+        
+    }
+
+    &:hover{
+        /* transform: 0.3s ease-in-out; */
+        /* transform: scale(1.05); */
+        /* transition: transform 0.3s ease-in-out; */
+        .whenHover{
+            /* transform: scale(); */
+            /* transform: 0.3s ease-in-out , scale(1.05); */
+            display: block !important;
+        }
+    }
+}

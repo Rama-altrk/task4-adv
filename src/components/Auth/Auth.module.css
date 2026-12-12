@@ -1,0 +1,38 @@
+.bg_gradient{
+    height: 100vh;
+    background: linear-gradient(71.17deg, #FEAF00 19.35%, #F8D442 90.12%);
+    
+}
+.auth{
+    padding: 41px 30.06px !important;
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60vw !important;
+    border-radius: 20px;
+    box-shadow: 2px 5px 10px 0px #0000001A !important;
+    border: 1px solid #E5E5E5 !important;
+    .typeAuth{
+        font-size: 22px;
+        margin-bottom: 9px !important;
+    }
+    .des{
+        font-size: 14px !important;
+        color: #6c6c6c;
+        margin-bottom: 10.5% !important;
+    }
+    .desQue{
+        margin-top: 5.7% !important;
+        color: #6c6c6c;
+        font-size: 14px !important;
+        a{
+            color: #FEAF00;
+        }
+    }
+}
+
+@media screen and (min-width: 992px) {
+    .auth{
+        width: 33vw !important;
+    }
+}

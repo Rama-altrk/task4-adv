@@ -1,0 +1,22 @@
+.label{
+    font-size: 14px !important;
+    color: #6c6c6c;
+}
+.inputFields{
+    font-size: 12px !important;
+    /* color: #E5E5E5 !important; */
+    height: 44px !important;
+    border-radius: 4px !important;
+    /* &:nth-child{
+        color: #CDCDCD !important;
+    } */
+    /* &input{
+        color: #CDCDCD !important;
+    } */
+}
+.buttonSignIn{
+    height: 44px !important;
+    border-radius: 4px !important;
+    border-color: #FEAF00 !important;
+    background-color: #FEAF00 !important;
+}
