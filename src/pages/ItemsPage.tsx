@@ -1,4 +1,4 @@
-import { Link, useLoaderData } from "react-router-dom";
+import { Link, useLoaderData} from "react-router-dom";
 import CardMobile from "../components/CardMobile/CardMobile";
 import { Pagination } from "react-bootstrap";
 import type { MobileInterface } from "../interfaces";
@@ -10,7 +10,8 @@ import axios from "axios";
 
 export default function ItemsPage() {
     const data = useLoaderData<MobileInterface[]>()
-    console.log(data)
+    // console.log(data)
+    // const navigate = useNavigate()
     const [items , setItems] = useState<MobileInterface[]>(data)
     const [deleted ,setDeleted] = useState<boolean>(false)
     useEffect(()=>{
@@ -32,7 +33,7 @@ export default function ItemsPage() {
             }
         })
         .then(res => {
-            console.log(res)
+            console.log(res , 'done')
             setDeleted(!deleted)
         })
         .catch(err => console.log(err))

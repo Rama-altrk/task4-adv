@@ -1,0 +1,30 @@
+.buttonSignIn{
+    width: 199px !important;
+    height: 61px !important;
+    border-radius: 4px !important;
+    border-color: #FEAF00 !important;
+    background-color: #FEAF00 !important;
+}
+.label{
+    color: #6c6c6c;
+}
+.inputFields{
+    padding: 15px !important;
+    width: 415.87px !important;
+    font-size: 12px !important;
+    /* color: #E5E5E5 !important; */
+    height: 44px !important;
+    border: 1px solid #E5E5E5 !important;
+    border-radius: 4px !important;
+    &::placeholder{
+        color: #CDCDCD !important;
+        font-size: 12px !important;
+    }
+}
+
+.fileField{
+    &::placeholder{
+        width: 38vw !important;
+        height: 14.5vw !important;
+    }
+}

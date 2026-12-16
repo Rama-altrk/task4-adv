@@ -25,7 +25,9 @@
         height : 208px ;
         padding: 52.5px 19px;
         background-color: #F2EAE1B2;
-        
+        h3{
+            max-height: 80px;
+        }
     }
 
     &:hover{

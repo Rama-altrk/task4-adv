@@ -21,3 +21,7 @@ export interface MobileInterface{
     price : string
     updated_at : string
 }
+
+export interface AddAndEditInterface extends Omit<MobileInterface , 'id' | 'created_at' | 'image' | 'updated_at'>{
+    image : File | null
+}
