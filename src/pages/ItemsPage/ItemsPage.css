@@ -1,0 +1,49 @@
+.carousel-control-prev , .carousel-control-next{
+    pointer-events: none !important;
+}
+.carousel-control-next-icon, .carousel-control-prev-icon {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+/* .page-item{
+    border: none !important;
+    margin-left: 80px !important;
+    &.page-link{
+        background-color: brown !important;
+        
+    }
+} */
+
+/* .pagination{
+    gap: 5px !important;
+} */
+/* .pagination{
+    
+} */
+.pagination{
+    gap: 5px !important ;
+    color: black !important;
+}
+.page-item .page-link {
+    width: 60px !important;
+    height: 60px !important;
+    padding: 10px !important;
+    border-radius: 0 !important;
+    border-radius: 50% !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    align-content: center !important;
+    text-align: center !important;
+    font-family: "Open Sans", sans-serif !important;
+}
+
+.active>.page-link, .page-link.active {
+    background-color: #FEAF00 !important;
+    border-color: #FEAF00 !important;
+    color: white !important;
+}
+
+.page-link{
+    color: black !important;
+}

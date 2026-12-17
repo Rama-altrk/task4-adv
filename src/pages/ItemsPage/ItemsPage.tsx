@@ -1,15 +1,19 @@
 import { Link, useLoaderData} from "react-router-dom";
-import CardMobile from "../components/CardMobile/CardMobile";
+import CardMobile from "../../components/CardMobile/CardMobile";
 import { Pagination } from "react-bootstrap";
-import type { MobileInterface } from "../interfaces";
+import type { MobileInterface } from "../../interfaces";
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 import { FaSearch } from "react-icons/fa";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import Carousel from 'react-bootstrap/Carousel';
+// import styles from './ItemsPage.module.css'
+import './ItemsPage.css'
 
 export default function ItemsPage() {
     const data = useLoaderData<MobileInterface[]>()
+    const [activeIndex, setActiveIndex] = useState(0)
     // console.log(data)
     // const navigate = useNavigate()
     const [search , setSearch] = useState<string>('')
@@ -25,6 +29,9 @@ export default function ItemsPage() {
         .then(res => setItems(res.data))
         .catch(err => console.log(err))
     } ,[deleted])
+    useEffect(() => {
+        setActiveIndex(0);
+    }, [search]);
     // const showModalDelete = () =>{}
     const deleteItem = (id : number)=>{
         axios.delete(`https://dashboard-back-api.wasmer.app/api/items/${id}` , {
@@ -42,6 +49,8 @@ export default function ItemsPage() {
     const filteredItems = items.filter(item =>
         item.name.toLowerCase().includes(search.toLowerCase())
     )
+    let numberCarousel = Math.ceil(filteredItems.length/8)
+    // console.log(numberCarousel)
     return (
         <div className="d-flex flex-column align-items-center " style={{marginLeft : '18.75vw' , padding: '0 7.57%' , height : '100vh'}}>
             {/* <div className="px-3 border rounded-3 d-flex justify-content-between"
@@ -95,7 +104,7 @@ export default function ItemsPage() {
                         fontSize : '14px' ,
                     }}
             >ADD NEW PRODUCT</Link>
-            <div className="d-grid" style={{gridTemplateColumns : 'repeat(4 , 1fr)' , gap: '40px' , marginBottom : '5.55%'}}>
+            {/* <div className="d-grid" style={{gridTemplateColumns : 'repeat(4 , 1fr)' , gap: '40px' , marginBottom : '5.55%'}}>
                 {filteredItems.map(item =>{
                     return(
                         <CardMobile
@@ -107,23 +116,74 @@ export default function ItemsPage() {
                         />
                     )
                 })}
-            </div>
+            </div> */}
             {/* <CardMobile/> */}
-            
-            <Pagination className="mx-auto" style={{marginTop: '80px'}}>
-                <Pagination.Prev />
-                <Pagination.Item>{1}</Pagination.Item>
-                <Pagination.Ellipsis />
+            <Carousel  interval={null} pause="hover" activeIndex={activeIndex}
+                        onSelect={(selectedIndex) => setActiveIndex(selectedIndex)}>
+                {Array.from({ length: numberCarousel }, (_, i) => (
+                    <Carousel.Item key={i}>
+                        <div className="d-grid" 
+                        style={{
+                            gridTemplateColumns: 'repeat(4, 1fr)',
+                            gridTemplateRows: 'repeat(2, 1fr)',
+                            rowGap: '40px',
+                            gridColumnGap : '40px',
+                            marginBottom: '5.55%',
+                            // backgroundColor : 'gray'
+                        }}>
+                        {filteredItems.slice(i * 8, (i + 1) * 8).map(item => (
+                            <CardMobile
+                                key={item.id}
+                                url={item.image}
+                                name={item.name}
+                                id={item.id}
+                                deleteItem={deleteItem}
+                            />
+                        ))}
+                        </div>
+                    </Carousel.Item>
+                ))}
+                
+            </Carousel>
+            <Pagination>
+                <Pagination.Prev
+                    disabled={activeIndex === 0}
+                    onClick={() => setActiveIndex(prev => prev - 1)}
+                />
 
-                <Pagination.Item>{10}</Pagination.Item>
-                <Pagination.Item>{11}</Pagination.Item>
-                <Pagination.Item active>{12}</Pagination.Item>
-                <Pagination.Item>{13}</Pagination.Item>
-                <Pagination.Item >{14}</Pagination.Item>
+                {Array.from({ length: numberCarousel }, (_, i) => {
+                    const page = i + 1
+                    const current = activeIndex + 1
 
-                <Pagination.Ellipsis />
-                <Pagination.Item>{20}</Pagination.Item>
-                <Pagination.Next />
+                    if (
+                        page === 1 ||
+                        page === numberCarousel ||
+                        (page >= current && page <= current + 2)
+                    ) {
+                        return (
+                            <Pagination.Item
+                                key={page}
+                                active={current === page}
+                                onClick={() => setActiveIndex(i)}
+                            >
+                                {page}
+                            </Pagination.Item>
+                        );
+                    }
+
+                    if (page === current + 3 || page === 2 && current > 3) {
+                        return (
+                            <Pagination.Ellipsis key={`ellipsis-${page}`} disabled />
+                        )
+                    }
+
+                    return null;
+                })}
+
+                <Pagination.Next
+                    disabled={activeIndex === numberCarousel - 1}
+                    onClick={() => setActiveIndex(prev => prev + 1)}
+                />
             </Pagination>
         </div>
     )
