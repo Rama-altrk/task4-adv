@@ -27,7 +27,7 @@ export default function SideBar({name , profileImage} : UserInterface) {
     return (
         <Container className={`${styles.fixedBar} position-fixed`}>
             {/* <Row> */}
-                <Col className={`${styles.contentBar} position-absolute d-flex flex-column align-items-center justify-content-center`}>
+                <Col className={`${styles.contentBar} position-absolute d-flex flex-column align-items-center justify-content-center `}>
                     <img src='/assets/img/logo.png' alt='focalXLogo'/>
                     <div>
                         {/* <div style={{width: '169px' , height: '169px' , borderRadius : '50%' , backgroundColor : 'black'}}></div> */}

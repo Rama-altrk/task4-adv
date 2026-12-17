@@ -6,6 +6,7 @@ export interface SignUpInterface{
     password : string
     password_confirmation : string
     profile_image : File | null
+    
 }
 
 export interface SignInInterface{
@@ -20,8 +21,12 @@ export interface MobileInterface{
     name : string
     price : string
     updated_at : string
+    oldValue ?: string
 }
 
 export interface AddAndEditInterface extends Omit<MobileInterface , 'id' | 'created_at' | 'image' | 'updated_at'>{
-    image : File | null
+    image : File | null | string
+    submit ?: boolean
 }
+
+export interface EditInterface extends Omit<MobileInterface , 'id' | 'created_at' | 'updated_at'>{}

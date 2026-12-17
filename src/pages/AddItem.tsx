@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import FormAddAndEdit from "../components/FormAddAndEdit/FormAddAndEdit";
 import type { AddAndEditInterface } from "../interfaces";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 export default function AddItem() {
+    const navigate = useNavigate()
     const [data , setData] = useState<AddAndEditInterface>({
         name : '' ,
         price : '',
@@ -19,7 +21,9 @@ export default function AddItem() {
                     'Content-Type' : 'multipart/form-data'
                 }
             })
-            .then(res => console.log(res.data))
+            .then(res => {console.log(res.data)
+                navigate('/items')
+            })
             .catch(err => {console.log('Status:', err.response?.status);
                             console.log('Response:', err.response?.data);})
         }

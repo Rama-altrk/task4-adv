@@ -2,6 +2,7 @@
     width: 18.75vw;
     height: 100vh;
     padding: 35px 44px 31px 44px;
+    /* padding: 2.4vw 2.15vw 3vw; */
     background-color: #F2EAE1;
     img[alt = focalXLogo]{
         margin: 0 42.77px 54px;
@@ -12,5 +13,16 @@
     h2{
         margin-top: 18px;
         font-size: 17px;
+        white-space: nowrap;
+    }
+    .contentBar{
+        left: 50%;
+        transform: translate(-50%);
     }
 }
+
+/* @media screen and (min-width : 1440px) {
+    .fixedBar{
+        padding: 50px !important;
+    }
+} */

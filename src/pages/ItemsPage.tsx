@@ -12,6 +12,7 @@ export default function ItemsPage() {
     const data = useLoaderData<MobileInterface[]>()
     // console.log(data)
     // const navigate = useNavigate()
+    const [search , setSearch] = useState<string>('')
     const [items , setItems] = useState<MobileInterface[]>(data)
     const [deleted ,setDeleted] = useState<boolean>(false)
     useEffect(()=>{
@@ -38,8 +39,11 @@ export default function ItemsPage() {
         })
         .catch(err => console.log(err))
     }
+    const filteredItems = items.filter(item =>
+        item.name.toLowerCase().includes(search.toLowerCase())
+    )
     return (
-        <div className="d-flex flex-column align-items-center" style={{marginLeft : '18.75vw' , padding: '0 7.57%'}}>
+        <div className="d-flex flex-column align-items-center " style={{marginLeft : '18.75vw' , padding: '0 7.57%' , height : '100vh'}}>
             {/* <div className="px-3 border rounded-3 d-flex justify-content-between"
                 style={{
                     maxWidth : '46vw' ,
@@ -72,6 +76,8 @@ export default function ItemsPage() {
                     aria-label="Username"
                     aria-describedby="basic-addon1"
                     style={{fontSize: '14px'}}
+                    value={search}
+                    onChange={(event) => setSearch(event.target.value)}
                 />
                 <InputGroup.Text className='border-start-0 bg-transparent' id="basic-addon1">
                     <FaSearch style={{color : '#E5E5E5' }}/>
@@ -89,8 +95,8 @@ export default function ItemsPage() {
                         fontSize : '14px' ,
                     }}
             >ADD NEW PRODUCT</Link>
-            <div className="d-grid" style={{gridTemplateColumns : 'repeat(4 , 1fr)' , gap: '40px'}}>
-                {items.map(item =>{
+            <div className="d-grid" style={{gridTemplateColumns : 'repeat(4 , 1fr)' , gap: '40px' , marginBottom : '5.55%'}}>
+                {filteredItems.map(item =>{
                     return(
                         <CardMobile
                             key={item.id}
@@ -103,8 +109,8 @@ export default function ItemsPage() {
                 })}
             </div>
             {/* <CardMobile/> */}
+            
             <Pagination className="mx-auto" style={{marginTop: '80px'}}>
-                <Pagination.First />
                 <Pagination.Prev />
                 <Pagination.Item>{1}</Pagination.Item>
                 <Pagination.Ellipsis />
@@ -118,7 +124,6 @@ export default function ItemsPage() {
                 <Pagination.Ellipsis />
                 <Pagination.Item>{20}</Pagination.Item>
                 <Pagination.Next />
-                <Pagination.Last />
             </Pagination>
         </div>
     )

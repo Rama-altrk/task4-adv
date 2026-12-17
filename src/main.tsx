@@ -63,7 +63,8 @@ const routes = createBrowserRouter([
       },
       {
         path : "edititem/:id",
-        element : <EditItem />
+        element : <EditItem /> ,
+        loader : getItem
       },
       {
         path : "iteminfo",
