@@ -1,4 +1,5 @@
 .fixedBar{
+    min-width: 200px;
     width: 18.75vw;
     height: 100vh;
     padding: 35px 44px 31px 44px;

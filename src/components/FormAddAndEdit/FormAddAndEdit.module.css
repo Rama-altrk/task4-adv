@@ -10,7 +10,7 @@
 }
 .inputFields{
     padding: 15px !important;
-    width: 415.87px !important;
+    /* width: 415.87px !important; */
     font-size: 12px !important;
     /* color: #E5E5E5 !important; */
     height: 44px !important;
@@ -22,9 +22,35 @@
     }
 }
 
+
 .fileField{
-    &::placeholder{
+    z-index: 3;
+    opacity: 0 !important;
+    &:global(.form-control){
         width: 38vw !important;
         height: 14.5vw !important;
+        border: 1px dashed #384EB74D !important;
+        border-radius: 4px !important;
+        background-color: #F8F8FF !important;
+    }
+}
+
+.psudoFileInput{
+    width: 38vw !important;
+    height: 14.5vw !important;
+    border: 1px dashed #384EB74D !important;
+    border-radius: 4px !important;
+    background-color: #F8F8FF !important;
+    align-content: center;
+}
+img[alt = UploadIcon] , img[alt = Preview]{
+    margin: 0 auto !important;
+    display: block;
+}
+
+@media screen and (max-width: 1300px) {
+    .containerForm{
+        flex-direction: column !important;
+
     }
 }

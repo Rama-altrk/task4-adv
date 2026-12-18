@@ -1,6 +1,7 @@
-import { Col, Container, Navbar } from 'react-bootstrap'
+import { Col, Container } from 'react-bootstrap'
 import styles from './SideBar.module.css'
 import { useNavigate } from 'react-router-dom'
+import Nav from 'react-bootstrap/Nav';
 
 interface UserInterface{
     name : string
@@ -26,7 +27,6 @@ export default function SideBar({name , profileImage} : UserInterface) {
     }
     return (
         <Container className={`${styles.fixedBar} position-fixed`}>
-            {/* <Row> */}
                 <Col className={`${styles.contentBar} position-absolute d-flex flex-column align-items-center justify-content-center `}>
                     <img src='/assets/img/logo.png' alt='focalXLogo'/>
                     <div>
@@ -34,10 +34,10 @@ export default function SideBar({name , profileImage} : UserInterface) {
                         <img src={profileImage} alt='profile image' className='border' style={{width: '169px' , height: '169px' , borderRadius : '50%' }}/>
                         <h2 className='fw-bold mx-auto text-capitalize' style={{fontSize: '17px'}}>{name}</h2> 
                     </div>
-                    <div className='d-flex flex-column align-items-between justify-content-between' style={{marginTop : '33%' , height : '50vh'}}>
-                        <Navbar className="">
-                            <Container className='d-flex flex-column ' style={{gap : '31px'}}>
-                                <Navbar.Brand href="#home" className='d-flex align-items-center' style={{gap : '19px'}}>
+                    <div className='d-flex flex-column align-items-between justify-content-between overflow-hidden' style={{marginTop : '33%' , height : '50vh'}}>
+                        <Nav variant="pills" className="">
+                            <Container className='d-flex flex-column align-items-center' style={{gap : '31px'}}>
+                                <Nav.Item className='d-flex align-items-center' style={{gap : '19px' , padding : '9px 3.8vw 9px 2.7vw' , backgroundColor : '#FEAF00' , borderRadius : '4px'}}>
                                     <img
                                         alt="icon-product"
                                         src="/assets/img/product.png"
@@ -45,9 +45,9 @@ export default function SideBar({name , profileImage} : UserInterface) {
                                         height="24"
                                         className="d-inline-block align-top"
                                     />
-                                    Products
-                                </Navbar.Brand>
-                                <Navbar.Brand href="#home" className='d-flex align-items-center' style={{gap : '19px'}}>
+                                    <Nav.Link href="" className='fw-medium text-black p-0' style={{fontSize: '14px'}}>Products</Nav.Link>
+                                </Nav.Item>
+                                <Nav.Item className='d-flex align-items-center' style={{gap : '19px'}}>
                                     <img
                                         alt="icon-bookmark"
                                         src="/assets/img/bookmark.png"
@@ -55,9 +55,9 @@ export default function SideBar({name , profileImage} : UserInterface) {
                                         height="15"
                                         className="d-inline-block align-top"
                                     />
-                                    Favorites
-                                </Navbar.Brand>
-                                <Navbar.Brand href="#home" className='d-flex align-items-center' style={{gap : '19px'}}>
+                                    <Nav.Link className='fw-medium text-black p-0' style={{fontSize: '14px'}}>Favorites</Nav.Link>
+                                </Nav.Item>
+                                <Nav.Item className='d-flex align-items-center' style={{gap : '19px'}}>
                                     <img
                                         alt="icon-bookmark"
                                         src="/assets/img/bookmark.png"
@@ -65,14 +65,14 @@ export default function SideBar({name , profileImage} : UserInterface) {
                                         height="15"
                                         className="d-inline-block align-top"
                                     />
-                                    order list
-                                </Navbar.Brand>
+                                    <Nav.Link className='fw-medium text-black p-0' style={{fontSize: '14px'}}>order list</Nav.Link>
+                                    
+                                </Nav.Item>
                             </Container>
-                        </Navbar>
-                        <button className={`border-0`} style={{backgroundColor:'#F2EAE1'}} onClick={logOut}>log out <img src='/assets/img/signOut.png' style={{width : '17px', marginLeft : '23px'}}/></button>
+                        </Nav>
+                        <button className={`border-0 mx-auto`} style={{backgroundColor:'#F2EAE1', width: 'fit-content' }} onClick={logOut}>log out<img src='/assets/img/signOut.png' style={{width : '17px', marginLeft : '23px'}}/></button>
                     </div>
                 </Col>
-            {/* </Row> */}
         </Container>
     )
 }

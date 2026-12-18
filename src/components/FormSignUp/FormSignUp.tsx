@@ -85,8 +85,11 @@ export default function FormSignUp({setRegisterData} : PropsData) {
             </Form.Group>
             <Form.Group className="position-relative mb-3">
                 <Form.Label className={`${styles.label} fw-500`} >Profile Image</Form.Label>
+                <div className={`${styles.psudoFileInput} position-absolute`}>
+                    <img src='/assets/img/UploadIcon.png' alt='uploadIcon'/>
+                </div>
                 <Form.Control
-                    className={`${styles.fileField} `}
+                    className={`${styles.fileField} position-relative`}
                     type="file"
                     required
                     name="file"
@@ -94,11 +97,7 @@ export default function FormSignUp({setRegisterData} : PropsData) {
                         const file = event.target.files
                         if(file && file.length > 0) data.current = {...data.current , profile_image : file[0]}
                     }}
-                    // isInvalid={!!errors.file}
                 />
-                    {/* <Form.Control.Feedback type="invalid" tooltip>
-                        {errors.file}
-                    </Form.Control.Feedback> */}
             </Form.Group>
             <div className="d-grid">
                 <Button type='submit' className={`${styles.buttonSignIn}`}>

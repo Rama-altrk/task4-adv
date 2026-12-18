@@ -12,7 +12,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import RootDash from './pages/RootDash.tsx'
 import axios from 'axios'
 import ItemPage from './pages/ItemPage.tsx'
-// import ModalDelete from './components/ModalDelete/ModalDelete.tsx'
+
 
 const getItems = async() =>{
   const response = await axios.get('https://dashboard-back-api.wasmer.app/api/items' ,{

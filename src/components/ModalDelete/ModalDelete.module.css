@@ -1,0 +1,43 @@
+/* .myModale{
+    padding: 80px 160px;
+    margin: 0 auto;
+    width: 65.8vw !important;
+    height: 321px !important;
+    box-shadow: 2px 5px 10px 0px #0000001A !important;
+    border-radius: 20px;
+    border: none !important;
+    background-color: white !important;
+    p{
+        font-size: 22px ;
+    }
+} */
+
+.myBtn{
+    width: 199px !important;
+    height: 61px !important;
+    border-radius: 4px !important;
+    /* padding: 11px 72px !important; */
+    background-color: #FEAF00 !important;
+    border-color: #FEAF00 !important;
+}
+
+:global(.modal-dialog){
+    max-width: fit-content !important;
+}
+:global(.modal-content){
+    padding: 80px;
+    margin: 0 auto;
+    max-width: 65.8vw !important;
+    /* width: 948px !important; */
+    height: 321px !important;
+    box-shadow: 2px 5px 10px 0px #0000001A !important;
+    border-radius: 20px !important;
+    border: none !important;
+    p{
+        font-size: 22px;
+    }
+}
+
+:global(.modal) {
+    backdrop-filter: blur(30px) !important;
+}
